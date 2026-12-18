@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Tideledger — a duel of four currents</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%96%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="stage" aria-label="Tideledger card game">
+  <canvas id="backdrop" aria-hidden="true"></canvas>
+
+  <section id="title-screen" class="screen">
+    <div class="title-card">
+      <p class="eyebrow">A DUEL OF FOUR CURRENTS</p>
+      <h1>TIDE<span>LEDGER</span></h1>
+      <p class="tagline">Every card you play is entered in the ledger.
+        Chain cards of one current to raise a <strong>confluence</strong> —
+        each link strikes harder than the last. Guard well, spend your
+        lanterns wisely, and bring the Keeper's life to zero before
+        yours is written off.</p>
+      <div class="suit-row" id="title-suits" aria-hidden="true"></div>
+      <p class="choose-label">Choose your rival</p>
+      <div class="rival-row" id="rival-row" role="group" aria-label="Choose a rival"></div>
+      <button id="start-button" class="big-button" type="button">Begin the duel</button>
+      <p class="keys-hint">Mouse / touch to play a card &middot; keys <kbd>1</kbd>–<kbd>7</kbd> play from hand
+        &middot; <kbd>Space</kbd> ends your turn &middot; <kbd>M</kbd> mutes</p>
+    </div>
+  </section>
+
+  <section id="table-screen" class="screen hidden">
+    <header id="table-top">
+      <div class="duelist" id="foe-panel">
+        <div class="avatar" id="foe-avatar" aria-hidden="true"></div>
+        <div class="duelist-meta">
+          <div class="duelist-name" id="foe-name">The Keeper</div>
+          <div class="life-bar"><div class="life-fill foe" id="foe-life-fill"></div>
+            <span class="life-text" id="foe-life-text">24</span></div>
+          <div class="duelist-sub" id="foe-sub">Shield 0 &middot; Deck 25</div>
+        </div>
+        <div class="lanterns" id="foe-lanterns" aria-label="Rival lanterns"></div>
+      </div>
+      <div id="round-badge">
+        <div id="round-label">ROUND 1</div>
+        <div id="turn-label">Your turn</div>
+      </div>
+      <div class="table-buttons">
+        <button id="mute-button" class="small-button" type="button" aria-label="Mute sound">Sound on</button>
+        <button id="quit-button" class="small-button" type="button">Resign</button>
+      </div>
+    </header>
+
+    <div id="foe-hand" class="hand foe-hand" aria-label="Rival hand"></div>
+
+    <div id="court">
+      <div class="court-row" id="foe-court" aria-label="Rival court"></div>
+      <div id="ledger-strip">
+        <div id="confluence-meter" aria-label="Confluence chain"></div>
+        <div id="ledger-line">The ledger is open. Play a card.</div>
+        <div id="score-strip">Damage dealt 0 &middot; Best chain ×0</div>
+      </div>
+      <div class="court-row" id="hero-court" aria-label="Your court"></div>
+    </div>
+
+    <footer id="table-bottom">
+      <div class="duelist" id="hero-panel">
+        <div class="avatar hero" aria-hidden="true">&#9875;</div>
+        <div class="duelist-meta">
+          <div class="duelist-name">You, the Ledger-Keeper</div>
+          <div class="life-bar"><div class="life-fill hero" id="hero-life-fill"></div>
+            <span class="life-text" id="hero-life-text">24</span></div>
+          <div class="duelist-sub" id="hero-sub">Shield 0 &middot; Deck 25</div>
+        </div>
+        <div class="lanterns" id="hero-lanterns" aria-label="Your lanterns"></div>
+      </div>
+      <button id="end-turn-button" class="big-button end-turn" type="button">End turn</button>
+    </footer>
+
+    <div id="hero-hand" class="hand hero-hand" aria-label="Your hand"></div>
+    <div id="fx-layer" aria-hidden="true"></div>
+  </section>
+
+  <section id="end-screen" class="screen hidden">
+    <div class="title-card end-card">
+      <p class="eyebrow" id="end-eyebrow">THE LEDGER CLOSES</p>
+      <h1 id="end-title">Victory</h1>
+      <p class="tagline" id="end-text"></p>
+      <div id="end-stats" class="end-stats"></div>
+      <div class="end-buttons">
+        <button id="rematch-button" class="big-button" type="button">Duel again</button>
+        <button id="change-rival-button" class="big-button ghost" type="button">Change rival</button>
+      </div>
+      <p class="keys-hint"><kbd>Enter</kbd> for a rematch &middot; <kbd>Esc</kbd> for the title</p>
+    </div>
+  </section>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
